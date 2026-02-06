@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE HTML>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="cache-control" content="max-age=604800" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <title>GlamWear | Premium Online Fashion Store</title>
+
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+
+    <!-- ===================== CSS ===================== -->
+
+    <!-- Bootstrap -->
+    <link href="{% static 'css/bootstrap.css' %}" rel="stylesheet">
+
+    <!-- Font Awesome 4.7 (ONLY ONCE) -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Base UI -->
+    <link rel="stylesheet" href="{% static 'css/ui.css' %}">
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+
+    <!-- Theme -->
+    <link rel="stylesheet" href="{% static 'css/ui-theme.css' %}">
+
+    <!-- Responsive -->
+    <link href="{% static 'css/responsive.css' %}" rel="stylesheet"
+          media="only screen and (max-width: 1200px)">
+
+    <!-- ===================== JS ===================== -->
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+    <!-- Bootstrap JS -->
+    <script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+    <!-- Custom JS -->
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <!-- PayPal -->
+    <script src="https://www.paypal.com/sdk/js?client-id=AQCyZwbb0YBfX_qiHqB46Pj_WtFvlbSK0EBeNCdr3JVnRjrjKVMWZQKYUd4bNC4hD1KGcoN5HYAcsoep&currency=USD"></script>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    {% include 'includes/navbar.html' %}
+
+    <!-- Page Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    {% include 'includes/footer.html' %}
+
+</body>
+</html>

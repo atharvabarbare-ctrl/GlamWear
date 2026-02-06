@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+
+<!-- INVOICE -->
+<div class="container mt-5 mb-5 p-4 bg-dark text-white" style="width:70%;">
+
+    <!-- HEADER -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <img src="{% static 'images/img.png' %}" style="max-height:40px; background-color: #fff;">
+        </div>
+        <div class="col-md-6 text-right">
+            <strong>Invoiced To</strong>
+            <p class="mb-0">
+                {{ order.full_name }}<br>
+                {{ order.full_address }}<br>
+                {{ order.city }}, {{ order.state }}<br>
+                {{ order.country }}
+            </p>
+        </div>
+    </div>
+
+    <!-- ORDER INFO -->
+    <div class="mb-4">
+        <p class="mb-1"><strong>Order:</strong> #{{ order.order_number }}</p>
+        <p class="mb-1"><strong>Transaction ID:</strong> {{ order.payment.payment_id }}</p>
+        <p class="mb-1"><strong>Date:</strong> {{ order.created_at|date:"F d, Y" }}</p>
+        <p class="mb-0"><strong>Status:</strong> {{ order.payment.status }}</p>
+    </div>
+
+    <!-- PRODUCTS TABLE -->
+    <table class="table table-bordered table-dark">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th class="text-center">Qty</th>
+                <th class="text-center">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in order_detail %}
+            <tr>
+                <td>
+                    {{ item.product.product_name }}
+                    {% if item.variations.all %}
+                    <br>
+                    <small>
+                        {% for var in item.variations.all %}
+                            {{ var.variation_category|capfirst }} :
+                            {{ var.variation_value|capfirst }}<br>
+                        {% endfor %}
+                    </small>
+                    {% endif %}
+                </td>
+                <td class="text-center">{{ item.quantity }}</td>
+                <td class="text-center">
+                    ${{ item.product_price|floatformat:2 }} × {{ item.quantity }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+        <!-- TOTALS -->
+        <tfoot>
+            <tr>
+                <th colspan="2" class="text-right">Sub Total</th>
+                <th class="text-center">${{ subtotal|floatformat:2 }}</th>
+            </tr>
+            <tr>
+                <th colspan="2" class="text-right">Tax</th>
+                <th class="text-center">${{ order.tax|floatformat:2 }}</th>
+            </tr>
+            <tr>
+                <th colspan="2" class="text-right"><strong>Grand Total</strong></th>
+                <th class="text-center">
+                    <strong>${{ order.order_total|floatformat:2 }}</strong>
+                </th>
+            </tr>
+        </tfoot>
+    </table>
+
+ 
+
+</div>
+
+{% endblock %}

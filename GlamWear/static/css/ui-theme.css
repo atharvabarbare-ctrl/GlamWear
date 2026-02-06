@@ -1,0 +1,681 @@
+/* ==========================================================
+   🌑🔥 DARK + NEON PINK CYBERPUNK THEME — OPTIMIZED
+   ========================================================== */
+
+:root {
+  /* COLORS */
+  --bg-dark: #050508; /* Deeper background for cleaner look */
+  --bg-card: #0e0e14; /* Card background */
+  --bg-nav: #0d0d14; /* Navbar/Footer background */
+
+  --text-light: #f9f9f9; /* Near-white for main text */
+  --text-dim: #bbbbbb; /* Dim text */
+  --text-title: #f2f2f2; /* Product title color */
+  --text-old-price: #777;
+
+  --neon-pink: #ff2bb3;
+  --neon-pink-light: #ff5fcc;
+  --neon-glow-soft: 0 0 10px rgba(255, 43, 179, 0.7);
+  --neon-glow-strong: 0 0 18px rgba(255, 43, 179, 0.8);
+
+  /* SHADOWS & RADIUS */
+  --radius-lg: 20px;
+  --radius-md: 12px;
+
+  --shadow-card-default: 0 0 12px rgba(0, 0, 0, 0.8);
+  --shadow-card-hover: 0 0 40px rgba(255, 43, 179, 0.45);
+  --shadow-btn-primary: 0 0 15px rgba(255, 43, 179, 0.35);
+  --shadow-btn-hover: 0 0 25px rgba(255, 43, 179, 0.65);
+}
+
+/* ===========================
+   BODY & GENERAL TEXT
+=========================== */
+body {
+  background: var(--bg-dark) !important;
+  color: var(--text-light) !important;
+}
+
+/* Base text color for all elements */
+p, span, a, li, h1, h2, h3, h4, h5, h6 {
+  color: var(--text-light) !important;
+}
+
+/* Dim text color */
+.text-muted, small {
+  color: var(--text-dim) !important;
+}
+
+/* Price styling */
+.price {
+  color: var(--neon-pink-light) !important;
+  font-weight: 700;
+  font-size: 18px !important;
+  text-shadow: var(--neon-glow-soft);
+}
+
+.price-old {
+  color: var(--text-old-price) !important;
+}
+
+/* Section heading accent */
+.section-heading .section-title {
+  color: #fff !important;
+  text-shadow: 0 0 12px rgba(255, 43, 179, 0.7);
+  font-weight: 700;
+}
+
+.section-heading {
+  position: relative;
+}
+
+.section-heading:after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 160px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--neon-pink), transparent);
+  box-shadow: 0 0 12px rgba(255, 43, 179, 0.8);
+  border-radius: 6px;
+}
+
+/* Banner/Intro section glow */
+.section-intro {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 0 45px rgba(255, 43, 179, 0.35);
+}
+
+/* ===========================
+   NAVBAR & FOOTER
+=========================== */
+.navbar-main, header, .section-footer, .footer-bottom {
+  background: var(--bg-nav) !important;
+  border-top: 1px solid #1f1f29 !important; /* Used for footer */
+  border-bottom: 1px solid #1c1c25 !important; /* Used for navbar */
+  box-shadow: 0 0 22px rgba(255, 43, 179, 0.18);
+  color: #aaa !important; /* For footer text */
+}
+
+.navbar-main .nav-link {
+  color: var(--text-dim) !important;
+  font-weight: 600;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.navbar-main .nav-link:hover {
+  color: var(--neon-pink-light) !important;
+  text-shadow: var(--neon-glow-strong);
+  border-bottom: 2px solid var(--neon-pink-light);
+}
+
+
+/* ===========================
+   DROPDOWNS (FORCE OVERRIDE)
+=========================== */
+nav .dropdown-menu,
+.navbar .dropdown-menu,
+.dropdown .dropdown-menu {
+  background: #0c0c12 !important;
+  border: 1px solid var(--neon-pink) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: 0 0 35px rgba(255, 43, 179, 0.35) !important;
+  padding: 6px 0 !important;
+}
+
+nav .dropdown-item,
+.navbar .dropdown-item,
+.dropdown-menu .dropdown-item {
+  color: #f5f5f5 !important;
+  font-weight: 600 !important;
+  padding: 10px 18px !important;
+}
+
+.dropdown-item:hover {
+  background: rgba(255, 43, 179, 0.2) !important;
+  color: var(--neon-pink-light) !important;
+  text-shadow: 0 0 10px rgba(255, 43, 179, 0.8) !important;
+}
+
+.dropdown-item.disabled,
+.dropdown-item:disabled {
+  color: #888 !important;
+}
+
+
+/* ===========================
+   FORMS / INPUTS / SELECTS
+=========================== */
+/* Base input styling */
+input, select, textarea, .form-control {
+  background: #0f0f16 !important;
+  color: var(--text-light) !important;
+  border: 1px solid #262631 !important;
+  border-radius: var(--radius-md) !important;
+}
+
+/* Neon border and glow on focus */
+input:focus, select:focus, textarea:focus {
+  border-color: var(--neon-pink) !important;
+  box-shadow: 0 0 12px rgba(255, 43, 179, 0.5) !important;
+  outline: none !important;
+}
+
+/* Specific styling for select/dropdowns */
+select {
+  border-color: var(--neon-pink) !important;
+  box-shadow: 0 0 15px rgba(255, 43, 179, 0.15) !important;
+  padding: 10px 14px !important;
+  appearance: none !important;
+  font-weight: 600 !important;
+  
+  /* Custom neon pink arrow */
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23ff5fcc' height='14' viewBox='0 0 20 20' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M5.516 7.548l4.484 4.486 4.484-4.486L16 8.548l-6 6-6-6z'/></svg>") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 12px center !important;
+  background-size: 14px !important;
+}
+
+select:hover {
+  border-color: var(--neon-pink-light) !important;
+  box-shadow: 0 0 22px rgba(255, 43, 179, 0.35) !important;
+}
+
+/* Force option text color */
+select option {
+  background: #0f0f16 !important;
+  color: #ffffff !important;
+}
+
+
+/* ===========================
+   BUTTONS (Primary, Outline, Light/Ghost, Search)
+=========================== */
+.btn {
+  border-radius: var(--radius-md) !important;
+  padding: 10px 20px;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all .25s ease;
+}
+
+/* Primary Button (Neon Pink Fill) */
+.btn-primary, .bg-blue {
+  background: var(--neon-pink) !important;
+  border-color: var(--neon-pink-light) !important;
+  color: white !important;
+  font-weight: 700 !important;
+  padding: 10px 22px !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-btn-primary);
+}
+
+.btn-primary:hover {
+  background: var(--neon-pink-light) !important;
+  box-shadow: var(--shadow-btn-hover);
+}
+
+/* Outline Button (Neon Pink Outline) */
+.btn-outline-primary {
+  background: transparent !important;
+  border: 2px solid var(--neon-pink) !important;
+  color: var(--neon-pink-light) !important;
+  font-weight: 700 !important;
+  border-radius: 12px !important;
+  padding: 10px 22px !important;
+}
+
+.btn-outline-primary:hover {
+  background: var(--neon-pink) !important;
+  color: white !important;
+  box-shadow: 0 0 20px rgba(255, 43, 179, 0.6) !important;
+}
+
+/* Light/Ghost Button */
+.btn-light {
+  background: #111 !important;
+  border: 1px solid #333 !important;
+  color: var(--text-light) !important;
+}
+
+.btn-light:hover {
+  border-color: var(--neon-pink) !important;
+  color: var(--neon-pink-light) !important;
+  box-shadow: var(--neon-glow-soft);
+}
+
+/* Search Icon Button */
+.btn-search, .btn-icon {
+  background: var(--neon-pink) !important;
+  border-radius: 12px !important;
+  border: none !important;
+  padding: 12px 20px !important;
+  box-shadow: 0 0 20px rgba(255, 43, 179, 0.5) !important;
+}
+
+.btn-search:hover, .btn-icon:hover {
+  background: var(--neon-pink-light) !important;
+  box-shadow: 0 0 30px rgba(255, 43, 179, 0.7) !important;
+}
+
+
+/* ===========================
+   CARDS / PRODUCTS
+=========================== */
+.card,
+.card-product-grid,
+.card-product-list,
+.box {
+  background: var(--bg-card) !important;
+  border-radius: var(--radius-lg) !important;
+  border: 1px solid rgba(255, 43, 179, 0.18) !important; /* Subtle neon border */
+  box-shadow: var(--shadow-card-default);
+  margin: 18px !important; /* Unified grid spacing */
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.card:hover,
+.card-product-grid:hover {
+  transform: translateY(-5px) scale(1.01);
+  border-color: rgba(255, 43, 179, 0.6) !important;
+  box-shadow: var(--shadow-card-hover) !important;
+}
+
+/* Product image container */
+.img-wrap {
+  background: #000 !important;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0 !important;
+  height: 260px !important; /* Uniform height */
+  border-bottom: 1px solid #1a1a1f;
+}
+
+.img-wrap img {
+  border-radius: 18px 18px 0 0 !important; /* Match card radius */
+}
+
+.card-product-grid .info-wrap {
+  padding: 15px 16px !important;
+}
+
+.card-product-grid .info-wrap .title {
+  color: var(--text-title) !important;
+  font-weight: 600;
+}
+
+
+/* ===========================
+   BADGES / TAGS
+=========================== */
+.badge {
+  background: var(--neon-pink) !important;
+  color: #fff !important;
+  border-radius: 20px !important;
+  box-shadow: 0 0 14px rgba(255, 43, 179, 0.4);
+}
+
+.tag {
+  background: rgba(255, 43, 179, 0.15) !important;
+  color: var(--neon-pink-light) !important;
+  border-radius: 20px !important;
+  padding: 5px 12px !important;
+}
+
+
+/* ===========================
+   PAGINATION
+=========================== */
+.pagination {
+  display: flex;
+  gap: 6px;
+}
+
+.pagination .page-item .page-link {
+  background: #0f0f16 !important;
+  border: 1px solid #282832 !important;
+  color: #dcdcdc !important;
+  border-radius: 10px !important;
+  padding: 8px 14px;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.pagination .page-item .page-link:hover {
+  border-color: var(--neon-pink) !important;
+  color: var(--neon-pink-light) !important;
+  box-shadow: 0 0 15px rgba(255, 43, 179, 0.5);
+}
+
+.pagination .page-item.active .page-link {
+  background: var(--neon-pink) !important;
+  border-color: var(--neon-pink-light) !important;
+  color: #fff !important;
+  box-shadow: 0 0 18px rgba(255, 43, 179, 0.7);
+}
+
+.pagination .page-item.disabled .page-link {
+  color: #555 !important;
+  background: #1a1a1f !important;
+  border-color: #2c2c35 !important;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* ===========================
+   CART ICON WIDGET (Animated)
+=========================== */
+.widget-header .icon {
+  border: 2px solid var(--neon-pink) !important;
+  border-radius: 50% !important;
+  padding: 10px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: neonBreath 2.2s infinite ease-in-out;
+  box-shadow: 0 0 15px rgba(255, 43, 179, 0.45);
+  transition: all 0.25s ease-in-out;
+}
+
+.widget-header .icon i,
+.widget-header .icon svg,
+.widget-header .icon span {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  text-shadow: 0 0 10px rgba(255, 43, 179, 0.8);
+}
+
+.widget-header .icon:hover {
+  box-shadow: 0 0 25px rgba(255, 43, 179, 0.85);
+  border-color: var(--neon-pink-light) !important;
+  transform: scale(1.08);
+  animation-play-state: paused; /* Stop breathing on hover */
+}
+
+.widget-header .notify {
+  background: var(--neon-pink) !important;
+  color: white !important;
+  font-weight: 700 !important;
+  box-shadow: 0 0 20px rgba(255, 43, 179, 0.8);
+  animation: pulseBadge 1.4s infinite ease-out;
+}
+
+/* Cart Icon Animations */
+@keyframes neonBreath {
+  0% { box-shadow: 0 0 12px rgba(255, 43, 179, 0.35); }
+  50% { box-shadow: 0 0 30px rgba(255, 43, 179, 0.75); }
+  100% { box-shadow: 0 0 12px rgba(255, 43, 179, 0.35); }
+}
+
+@keyframes pulseBadge {
+  0% { transform: scale(1); box-shadow: 0 0 12px rgba(255, 43, 179, 0.4); }
+  50% { transform: scale(1.18); box-shadow: 0 0 25px rgba(255, 43, 179, 1); }
+  100% { transform: scale(1); box-shadow: 0 0 12px rgba(255, 43, 179, 0.4); }
+}
+
+
+/* ===========================
+   COLOR / SIZE OPTION BUTTONS
+=========================== */
+.item-option-select .btn,
+.button-select,
+.btn-check + .btn {
+  background: #11111a !important;
+  border: 2px solid #2c2c35 !important;
+  color: #eaeaea !important;
+  font-weight: 600 !important;
+  border-radius: 12px !important;
+  padding: 7px 20px !important;
+  margin-right: 8px;
+  margin-bottom: 8px;
+  transition: 0.25s ease-in-out;
+}
+
+.item-option-select .btn:hover,
+.button-select:hover,
+.btn-check + .btn:hover {
+  border-color: var(--neon-pink) !important;
+  color: var(--neon-pink-light) !important;
+  box-shadow: 0 0 15px rgba(255, 43, 179, 0.45);
+}
+
+/* Active/Selected State */
+.btn-check:checked + .btn,
+.item-option-select .btn.active {
+  background: rgba(255, 43, 179, 0.2) !important;
+  border-color: var(--neon-pink) !important;
+  color: var(--neon-pink-light) !important;
+  box-shadow: 0 0 18px rgba(255, 43, 179, 0.6);
+}
+/* CONTROL PRODUCT IMAGE SIZE */
+.img-big-wrap {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  background: #000 !important;
+  padding: 20px;
+  max-height: 520px;   /* 👈 container limit */
+}
+
+.img-big-wrap img {
+  max-width: 100% !important;
+  max-height: 480px !important;  /* 👈 image limit */
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+/* Smooth alert animation */
+.smooth-alert {
+  transition: all 0.4s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.smooth-alert.hide {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+/* Dark theme Bootstrap alerts fix */
+.alert {
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.alert-danger {
+  background-color: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.45);
+  color: #f8d7da;
+}
+
+.alert-success {
+  background-color: rgba(40, 167, 69, 0.15);
+  border: 1px solid rgba(40, 167, 69, 0.45);
+  color: #d4edda;
+}
+
+/* Close button visible on dark bg */
+.alert .close {
+  color: #ffffff;
+  opacity: 0.8;
+}
+.alert .close:hover {
+  opacity: 1;
+}
+/* ===========================
+   DASHBOARD SIDEBAR – CSS ONLY
+=========================== */
+
+.custom-sidebar {
+  background: var(--bg-card);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 43, 179, 0.25);
+  box-shadow: 0 0 22px rgba(255, 43, 179, 0.18);
+  overflow: hidden;
+}
+
+/* Base item */
+.custom-sidebar .list-group-item {
+  background: transparent !important;
+  color: var(--text-dim) !important;
+  border: none !important;
+  padding: 14px 22px;
+  font-weight: 600;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+/* Hover */
+.custom-sidebar .list-group-item:hover {
+  background: rgba(255, 43, 179, 0.08) !important;
+  color: var(--neon-pink-light) !important;
+  text-shadow: var(--neon-glow-soft);
+  padding-left: 30px;
+}
+
+/* Active item (BOOTSTRAP BLUE REMOVED) */
+.custom-sidebar .list-group-item.active {
+  background: rgba(255, 43, 179, 0.18) !important;
+  color: var(--neon-pink-light) !important;
+  text-shadow: var(--neon-glow-strong);
+}
+
+/* Left neon indicator */
+.custom-sidebar .list-group-item.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--neon-pink);
+  box-shadow: 0 0 18px rgba(255, 43, 179, 0.9);
+  border-radius: 0 6px 6px 0;
+}
+
+/* Disabled / future items */
+.custom-sidebar .disabled-item {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.custom-sidebar .disabled-item:hover {
+  background: transparent !important;
+  color: var(--text-dim) !important;
+  text-shadow: none;
+  padding-left: 22px;
+}
+
+/* Icons */
+.custom-sidebar i {
+  width: 20px;
+  margin-right: 10px;
+}
+/* ===========================
+   FORM INPUT VISIBILITY FIX
+=========================== */
+
+.form-control,
+input[type="text"],
+input[type="email"],
+input[type="file"],
+input[type="number"],
+textarea,
+select {
+  background: linear-gradient(180deg, #0e0e15, #11111a) !important;
+  color: #ffffff !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 14px !important;
+  padding: 10px 14px !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+/* Placeholder text */
+::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Focus state (NEON PINK) */
+.form-control:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  background: #11111a !important;
+  border-color: var(--neon-pink) !important;
+  box-shadow: 0 0 0 1px var(--neon-pink),
+              0 0 18px rgba(255, 43, 179, 0.55) !important;
+  outline: none !important;
+}
+
+/* File input fix */
+input[type="file"] {
+  padding: 6px !important;
+  background: #11111a !important;
+  color: #fff !important;
+}
+
+/* Labels more visible */
+label {
+  color: #ffffff !important;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: inline-block;
+}
+/* ===========================
+   EDIT PROFILE – ADDRESS FIX
+=========================== */
+
+/* Force all Django form inputs full width */
+form input[type="text"],
+form input[type="email"],
+form input[type="number"],
+form textarea,
+form select {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* Specifically address lines */
+#id_address_line_1,
+#id_address_line_2 {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: block;
+}
+
+/* Prevent shrinking inside dark card */
+.form-group {
+  width: 100%;
+}
+
+/* Fix odd centering illusion */
+.card-body {
+  text-align: left !important;
+}
+/* ===========================
+   NAVBAR SEARCH – FINAL FIX
+=========================== */
+
+/* Fix input-group layout */
+.header-main .search .input-group {
+  flex-wrap: nowrap !important;
+}
+
+/* Override global 100% width ONLY for navbar search */
+.header-main .search .form-control {
+  width: auto !important;
+  flex: 1 1 auto !important;
+  min-width: 200px;
+}
+
+/* Keep search button inline */
+.header-main .search .btn {
+  flex: 0 0 auto !important;
+  white-space: nowrap;
+}

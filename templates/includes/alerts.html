@@ -1,0 +1,11 @@
+{% if messages %}
+  {% for message in messages %}
+    <div class="alert alert-{{ message.level_tag }} alert-dismissible fade show mt-3 message-alert"
+         role="alert">
+      {{ message }}
+      <button type="button" class="close ml-3" data-dismiss="alert">
+        <span>&times;</span>
+      </button>
+    </div>
+  {% endfor %}
+{% endif %}

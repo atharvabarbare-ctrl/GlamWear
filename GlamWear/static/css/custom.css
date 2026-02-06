@@ -1,0 +1,67 @@
+/* ================= STAR RATING ================= */
+
+/* hide radio buttons */
+.rate > input {
+    display: none;
+}
+
+/* container */
+.rate {
+    display: inline-block;
+    border: 0;
+}
+
+/* labels (stars) */
+.rate > label {
+    float: right;
+    color: #ccc;
+    position: relative;
+    cursor: pointer;
+}
+
+/* full star icon */
+.rate > label:before {
+    display: inline-block;
+    font-size: 1.1rem;
+    font-family: FontAwesome;
+    content: "\f005";
+    padding: 0.3rem .2rem;
+}
+
+/* half star icon */
+.rate .half:before {
+    content: "\f089";
+    position: absolute;
+    padding-right: 0;
+}
+
+/* hover + selected (FORCED to avoid overrides) */
+.rate > label:hover,
+.rate > label:hover ~ label,
+.rate > input:checked ~ label {
+    color: #ffb503 !important;
+}
+
+/* static stars (average rating display) */
+.rating-star i {
+    color: #ffb503 !important;
+}
+
+/* ================= PRODUCT THUMBNAILS ================= */
+
+ul.thumb {
+    margin: 0 auto;
+    padding: 0;
+    float: left;
+}
+
+ul.thumb li {
+    list-style: none;
+    margin: 10px;
+}
+
+ul.thumb li img {
+    width: 80px;
+    height: 100px;
+    border: 1px solid grey;
+}

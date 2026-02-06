@@ -1,0 +1,27 @@
+<ul class="list-group custom-sidebar">
+
+  <!-- Dashboard -->
+  <a href="{% url 'dashboard' %}"
+     class="list-group-item {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+     <i class="fa fa-home"></i> Dashboard
+  </a>
+
+  <!-- My Orders -->
+  <a href="{% url 'my_orders' %}"
+     class="list-group-item {% if request.resolver_match.url_name == 'my_orders' %}active{% endif %}">
+     <i class="fa fa-shopping-bag"></i> My Orders
+  </a>
+
+  <!-- Edit Profile (TEMP / UI ONLY) -->
+  <a href="{% url 'edit_profile' %}"
+   class="list-group-item {% if request.resolver_match.url_name == 'edit_profile' %}active{% endif %}">
+   <i class="fa fa-user"></i> Edit Profile
+  </a>
+
+  <!-- Change Password (TEMP / UI ONLY) -->
+  <a href="{% url 'change_password' %}"
+     class="list-group-item {% if request.resolver_match.url_name == 'change_password' %}active{% endif %}">
+     <i class="fa fa-lock"></i> Change Password
+  </a>
+
+</ul>
