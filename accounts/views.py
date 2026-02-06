@@ -57,7 +57,8 @@ def register(request):
             })
 
             send_email = EmailMessage(mail_subject, message, to=[email])
-            send_email.send()
+            send_email.send(fail_silently=True)
+
 
             return redirect('/accounts/login/?command=verification&email=' + email)
 
@@ -186,7 +187,7 @@ def forgotPassword(request):
                 'token': default_token_generator.make_token(user),
             })
 
-            EmailMessage(mail_subject, message, to=[email]).send()
+            EmailMessage(mail_subject, message, to=[email]).send(fail_silently=True)
             messages.success(request, 'Password reset email sent.')
             return redirect('login')
 
