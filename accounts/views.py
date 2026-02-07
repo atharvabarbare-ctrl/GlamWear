@@ -13,9 +13,8 @@ from django.core.mail import EmailMessage
 
 from carts.views import _cart_id
 from carts.models import Cart, CartItem
-from orders.models import Order,OrderProduct
+from orders.models import Order, OrderProduct
 from django.contrib.auth import update_session_auth_hash
-
 
 
 # ---------------- REGISTER ----------------
@@ -43,24 +42,39 @@ def register(request):
             user.is_active = False
             user.save()
 
-            # create user profile (SAFE)
+            # Create user profile
             UserProfile.objects.create(user=user)
 
             # EMAIL VERIFICATION
-            current_site = get_current_site(request)
-            mail_subject = 'Please activate your account'
-            message = render_to_string('accounts/account_verification_email.html', {
-                'user': user,
-                'domain': current_site,
-                'uid': urlsafe_base64_encode(force_bytes(user.pk)),
-                'token': default_token_generator.make_token(user),
-            })
+            try:
+                current_site = get_current_site(request)
+                mail_subject = 'Please activate your account'
+                message = render_to_string(
+                    'accounts/account_verification_email.html',
+                    {
+                        'user': user,
+                        'domain': current_site,
+                        'uid': urlsafe_base64_encode(force_bytes(user.pk)),
+                        'token': default_token_generator.make_token(user),
+                    }
+                )
 
-            send_email = EmailMessage(mail_subject, message, to=[email])
-            send_email.send(fail_silently=True)
+                send_email = EmailMessage(mail_subject, message, to=[email])
+                send_email.send()
 
+                messages.success(
+                    request,
+                    'Registration successful. Please check your email to activate your account.'
+                )
 
-            return redirect('/accounts/login/?command=verification&email=' + email)
+            except Exception as e:
+                print("Email error:", e)
+                messages.warning(
+                    request,
+                    'Account created, but email could not be sent.'
+                )
+
+            return redirect('login')
 
         else:
             for error in form.errors.values():
@@ -107,6 +121,7 @@ def login(request):
                         else:
                             item.user = user
                             item.save()
+
             except Cart.DoesNotExist:
                 pass
 
@@ -118,7 +133,6 @@ def login(request):
                 return redirect(next_url)
 
             return redirect('dashboard')
-
 
         else:
             messages.error(request, 'Invalid login credentials')
@@ -169,7 +183,6 @@ def dashboard(request):
     })
 
 
-
 # ---------------- FORGOT PASSWORD ----------------
 def forgotPassword(request):
     if request.method == 'POST':
@@ -178,17 +191,23 @@ def forgotPassword(request):
         if Account.objects.filter(email=email).exists():
             user = Account.objects.get(email=email)
 
-            current_site = get_current_site(request)
-            mail_subject = 'Reset your password'
-            message = render_to_string('accounts/reset_password_email.html', {
-                'user': user,
-                'domain': current_site,
-                'uid': urlsafe_base64_encode(force_bytes(user.pk)),
-                'token': default_token_generator.make_token(user),
-            })
+            try:
+                current_site = get_current_site(request)
+                mail_subject = 'Reset your password'
+                message = render_to_string('accounts/reset_password_email.html', {
+                    'user': user,
+                    'domain': current_site,
+                    'uid': urlsafe_base64_encode(force_bytes(user.pk)),
+                    'token': default_token_generator.make_token(user),
+                })
 
-            EmailMessage(mail_subject, message, to=[email]).send(fail_silently=True)
-            messages.success(request, 'Password reset email sent.')
+                EmailMessage(mail_subject, message, to=[email]).send()
+                messages.success(request, 'Password reset email sent.')
+
+            except Exception as e:
+                print("Email error:", e)
+                messages.error(request, 'Unable to send reset email.')
+
             return redirect('login')
 
         messages.error(request, 'Account does not exist.')
@@ -232,6 +251,8 @@ def resetPassword(request):
 
     return render(request, 'accounts/resetPassword.html')
 
+
+# ---------------- MY ORDERS ----------------
 @login_required(login_url='login')
 def my_orders(request):
     orders = Order.objects.filter(
@@ -242,6 +263,7 @@ def my_orders(request):
     return render(request, 'accounts/my_orders.html', {'orders': orders})
 
 
+# ---------------- EDIT PROFILE ----------------
 @login_required(login_url='login')
 def edit_profile(request):
     userprofile, created = UserProfile.objects.get_or_create(user=request.user)
@@ -269,43 +291,50 @@ def edit_profile(request):
         'profile_form': profile_form,
         'userprofile': userprofile,
     })
+
+
+# ---------------- CHANGE PASSWORD ----------------
 @login_required(login_url='login')
 def change_password(request):
     if request.method == 'POST':
         current_password = request.POST['current_password']
         new_password = request.POST['new_password']
         confirm_password = request.POST['confirm_password']
-        
+
         user = Account.objects.get(username__exact=request.user.username)
+
         if new_password == confirm_password:
             success = user.check_password(current_password)
-            if success:    
-               user.set_password(new_password)
-               user.save()
-               update_session_auth_hash(request, user)  # 🔥 THIS LINE
-               messages.success(request,'Password updated successfully')
-               return redirect('change_password')
 
+            if success:
+                user.set_password(new_password)
+                user.save()
+                update_session_auth_hash(request, user)
+                messages.success(request, 'Password updated successfully')
+                return redirect('change_password')
             else:
-                messages.error(request,'Please enter valid current password')
+                messages.error(request, 'Please enter valid current password')
                 return redirect('change_password')
         else:
-            messages.error(request,'Password does not match')
+            messages.error(request, 'Password does not match')
             return redirect('change_password')
-    return render(request,'accounts/change_password.html')
 
+    return render(request, 'accounts/change_password.html')
+
+
+# ---------------- ORDER DETAIL ----------------
 @login_required(login_url='login')
-def order_detail(request,order_id):
+def order_detail(request, order_id):
     order_detail = OrderProduct.objects.filter(order__order_number=order_id)
     order = Order.objects.get(order_number=order_id)
+
     subtotal = 0
     for i in order_detail:
         subtotal += i.product_price * i.quantity
-        
+
     context = {
-        'order_detail':order_detail,
-        'order':order,
-        'subtotal':subtotal,
+        'order_detail': order_detail,
+        'order': order,
+        'subtotal': subtotal,
     }
-    return render(request,'accounts/order_detail.html',context)
-    
+    return render(request, 'accounts/order_detail.html', context)
